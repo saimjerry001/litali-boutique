@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Litali Boutique — Custom Ladies' Stitching &amp; Design</title>
+<meta name="description" content="Litali Boutique — elegant custom stitching, boutique work and ladies' fashion. Order directly on WhatsApp."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF3EF; --cream:#FFFBF8; --blush:#F6DBDF; --rose:#D98A9E; --rose-deep:#C26A82;
+    --plum:#5E2238; --ink:#3B2A30; --muted:#8A7279;
+    --gold1:#E8C877; --gold2:#C79A3E; --line:#EADCDA;
+    --shadow:0 18px 50px rgba(94,34,56,.12);
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%}
+  .wrap{width:min(1180px,92%);margin:0 auto}
+  .gold-text{background:linear-gradient(100deg,var(--gold2),var(--gold1));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* scroll progress */
+  #prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold2),var(--rose));z-index:999}
+
+  /* NAV */
+  header.nav{position:sticky;top:12px;z-index:100;margin-top:12px}
+  .nav-inner{width:min(1180px,94%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;
+    padding:12px 22px;border-radius:60px;background:rgba(255,251,248,.72);backdrop-filter:blur(14px);
+    border:1px solid rgba(234,220,218,.9);box-shadow:0 10px 30px rgba(94,34,56,.08);transition:.35s}
+  .nav-inner.shrink{padding:8px 20px;background:rgba(255,251,248,.9)}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.45rem;color:var(--plum)}
+  .mark{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--blush));
+    display:grid;place-items:center;border:1.5px solid var(--gold1);box-shadow:0 4px 12px rgba(199,154,62,.25)}
+  .mark svg{width:24px;height:24px}
+  nav.links{display:flex;gap:28px;align-items:center}
+  nav.links a{font-size:.95rem;color:var(--ink);opacity:.8;position:relative;transition:.25s}
+  nav.links a:hover{opacity:1;color:var(--plum)}
+  nav.links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold1));transition:.3s}
+  nav.links a:hover::after{width:100%}
+  .wa-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(120deg,#25D366,#128C7E);color:#fff;
+    padding:10px 18px;border-radius:50px;font-weight:500;font-size:.92rem;box-shadow:0 8px 20px rgba(18,140,126,.3);transition:.25s}
+  .wa-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(18,140,126,.42)}
+  .wa-btn svg{width:18px;height:18px;fill:#fff}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+  .burger span{width:24px;height:2px;background:var(--plum);border-radius:2px;transition:.3s}
+
+  /* HERO */
+  .hero{position:relative;padding:92px 0 70px;text-align:center;overflow:hidden}
+  .aura{position:absolute;inset:-20% 0 auto;height:620px;z-index:0;filter:blur(60px);opacity:.6;
+    background:radial-gradient(40% 55% at 30% 30%,var(--blush),transparent 70%),
+               radial-gradient(45% 55% at 75% 25%,#F6E4C4,transparent 70%),
+               radial-gradient(40% 50% at 55% 70%,#F3CBD4,transparent 70%)}
+  .hero .wrap{position:relative;z-index:2}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--rose-deep);background:rgba(246,219,223,.6);border:1px solid var(--blush);padding:8px 18px;border-radius:50px;margin-bottom:26px}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;color:var(--plum);font-weight:600;letter-spacing:.5px}
+  .hero h1 em{font-style:italic}
+  .hero p.lead{max-width:620px;margin:22px auto 34px;font-size:1.12rem;color:var(--muted);font-weight:300}
+  .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:50px;font-weight:500;font-size:1rem;cursor:pointer;border:none;transition:.28s}
+  .btn.primary{background:linear-gradient(120deg,var(--rose),var(--rose-deep));color:#fff;box-shadow:0 12px 28px rgba(194,106,130,.35)}
+  .btn.primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(194,106,130,.48)}
+  .btn.ghost{background:#fff;color:var(--plum);border:1.5px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--gold1);transform:translateY(-3px)}
+  .stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:56px}
+  .stat b{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--plum);display:block;line-height:1}
+  .stat span{font-size:.85rem;color:var(--muted);letter-spacing:.05em}
+  .spark{position:absolute;width:8px;height:8px;background:var(--gold1);border-radius:50%;opacity:.7;z-index:1;
+    box-shadow:0 0 10px var(--gold1);animation:float 7s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) scale(1);opacity:.5}50%{transform:translateY(-26px) scale(1.4);opacity:.9}}
+
+  /* SECTION base */
+  section{padding:78px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 52px}
+  .sec-head .tag{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);font-weight:500}
+  .sec-head h2{font-size:clamp(2rem,4.5vw,3.1rem);color:var(--plum);margin:10px 0;font-weight:600}
+  .sec-head p{color:var(--muted);font-weight:300}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(32px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:54px;align-items:center}
+  .about-card{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--cream)}
+  .about-card .illus{height:420px;background:linear-gradient(160deg,#FBE6E9,#F6E9D2)}
+  .about-txt h2{font-size:2.6rem;color:var(--plum);line-height:1.1;margin-bottom:16px;font-weight:600}
+  .about-txt p{color:var(--muted);margin-bottom:16px;font-weight:300}
+  .feat{display:flex;gap:14px;margin:14px 0}
+  .feat .ic{flex:0 0 44px;height:44px;border-radius:12px;background:var(--blush);display:grid;place-items:center;border:1px solid #efc9cf}
+  .feat .ic svg{width:22px;height:22px;stroke:var(--rose-deep);fill:none;stroke-width:1.6}
+  .feat b{color:var(--plum);font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600}
+  .feat span{font-size:.92rem;color:var(--muted)}
+
+  /* SERVICES */
+  .serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .serv{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;transition:.3s;position:relative;overflow:hidden}
+  .serv::before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,rgba(232,200,119,.1),transparent);opacity:0;transition:.3s}
+  .serv:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#f0d9b6}
+  .serv:hover::before{opacity:1}
+  .serv .sic{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--blush),#F7E7CC);display:grid;place-items:center;margin-bottom:18px}
+  .serv .sic svg{width:28px;height:28px;stroke:var(--plum);fill:none;stroke-width:1.5}
+  .serv h3{font-size:1.5rem;color:var(--plum);margin-bottom:8px;font-weight:600}
+  .serv p{font-size:.95rem;color:var(--muted);font-weight:300}
+
+  /* COLLECTION / products */
+  .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{background:var(--cream);border-radius:20px;overflow:hidden;border:1px solid var(--line);transition:.32s;cursor:pointer}
+  .card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:var(--gold1)}
+  .card .ph{height:300px;position:relative;display:grid;place-items:center;overflow:hidden}
+  .card .ph svg.garment{width:140px;height:200px;transition:.5s}
+  .card:hover .ph svg.garment{transform:scale(1.07) rotate(-2deg)}
+  .card .ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(94,34,56,.82),transparent 55%);opacity:0;display:flex;align-items:flex-end;justify-content:center;padding:18px;transition:.3s}
+  .card:hover .ov{opacity:1}
+  .card .ov .qv{background:#fff;color:var(--plum);padding:10px 22px;border-radius:50px;font-size:.9rem;font-weight:500;transform:translateY(10px);transition:.3s}
+  .card:hover .ov .qv{transform:none}
+  .card .meta{padding:18px 20px}
+  .card .meta h4{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--plum);font-weight:600}
+  .card .meta .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .card .meta .price{color:var(--rose-deep);font-weight:500}
+  .card .meta .tagp{font-size:.78rem;color:var(--muted);background:var(--blush);padding:3px 10px;border-radius:20px}
+
+  /* RATE CARD */
+  .rates{background:linear-gradient(160deg,#fff,#FFF6F2)}
+  .rate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .rate{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:30px 24px;text-align:center;transition:.3s;position:relative}
+  .rate:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--gold1)}
+  .rate.featured{border:1.5px solid var(--gold1);background:linear-gradient(170deg,#fff,#FFF3DF)}
+  .rate.featured .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,var(--gold2),var(--gold1));color:#fff;font-size:.72rem;letter-spacing:.1em;padding:5px 14px;border-radius:20px;text-transform:uppercase}
+  .rate h4{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--plum);margin-bottom:6px;font-weight:600}
+  .rate .pr{font-size:2rem;font-family:'Cormorant Garamond',serif;color:var(--rose-deep);font-weight:700;margin:12px 0}
+  .rate .pr small{font-size:.8rem;color:var(--muted);font-weight:400}
+  .rate ul{list-style:none;text-align:left;margin:16px 0}
+  .rate li{font-size:.9rem;color:var(--muted);padding:6px 0 6px 24px;position:relative}
+  .rate li::before{content:"✓";position:absolute;left:0;color:var(--gold2);font-weight:700}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .step{text-align:center;padding:10px}
+  .step .n{width:60px;height:60px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
+    font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#fff;background:linear-gradient(135deg,var(--rose),var(--rose-deep));box-shadow:0 10px 22px rgba(194,106,130,.3)}
+  .step h4{color:var(--plum);font-size:1.3rem;margin-bottom:6px;font-weight:600}
+  .step p{font-size:.9rem;color:var(--muted);font-weight:300}
+
+  /* TESTIMONIAL */
+  .tcards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .t{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative}
+  .t .stars{color:var(--gold1);margin-bottom:10px;letter-spacing:3px}
+  .t p{font-style:italic;color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.5;margin-bottom:16px}
+  .t .who{display:flex;align-items:center;gap:12px}
+  .t .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blush),var(--rose));display:grid;place-items:center;color:#fff;font-weight:600}
+  .t .who b{color:var(--plum);display:block;font-size:.95rem}
+  .t .who span{font-size:.8rem;color:var(--muted)}
+
+  /* CTA band */
+  .band{background:linear-gradient(130deg,var(--plum),#7a2f4e);color:#fff;text-align:center;border-radius:30px;padding:60px 30px;position:relative;overflow:hidden}
+  .band::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(232,200,119,.25),transparent 50%)}
+  .band h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:14px;position:relative;font-weight:600}
+  .band p{opacity:.85;max-width:520px;margin:0 auto 26px;position:relative;font-weight:300}
+  .band .btn.primary{background:linear-gradient(120deg,var(--gold2),var(--gold1));position:relative}
+
+  /* FOOTER */
+  footer{background:#2C1620;color:#e9d6dc;padding:56px 0 26px;margin-top:20px}
+  .f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:34px}
+  footer .brand{color:#fff}
+  footer p{color:#c9a9b4;font-weight:300;font-size:.95rem;margin-top:14px}
+  footer h5{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#fff;margin-bottom:14px}
+  footer a{display:block;color:#c9a9b4;padding:5px 0;font-size:.92rem;transition:.2s}
+  footer a:hover{color:var(--gold1);padding-left:5px}
+  .f-bot{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;text-align:center;color:#a88a94;font-size:.85rem}
+
+  /* floating WA */
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:200;width:62px;height:62px;border-radius:50%;
+    background:linear-gradient(135deg,#25D366,#128C7E);display:grid;place-items:center;box-shadow:0 12px 28px rgba(18,140,126,.45);animation:pulse 2.4s infinite}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  /* modal */
+  .modal{position:fixed;inset:0;background:rgba(60,20,34,.55);backdrop-filter:blur(6px);z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal .box{background:var(--cream);border-radius:24px;max-width:460px;width:100%;overflow:hidden;box-shadow:var(--shadow);animation:pop .4s}
+  @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+  .modal .mh{height:260px;display:grid;place-items:center}
+  .modal .mb{padding:26px}
+  .modal .mb h3{font-size:1.9rem;color:var(--plum);font-weight:600}
+  .modal .mb .price{color:var(--rose-deep);font-size:1.3rem;font-family:'Cormorant Garamond',serif;margin:6px 0 14px}
+  .modal .mb p{color:var(--muted);font-weight:300;margin-bottom:20px}
+  .modal .close{position:absolute;top:20px;right:24px;color:#fff;font-size:2rem;cursor:pointer;z-index:4}
+
+  @media(max-width:900px){
+    nav.links{display:none}
+    .burger{display:flex}
+    .about-grid{grid-template-columns:1fr;gap:30px}
+    .serv-grid,.prod-grid,.tcards{grid-template-columns:1fr 1fr}
+    .rate-grid,.steps{grid-template-columns:1fr 1fr}
+    .f-grid{grid-template-columns:1fr;gap:26px}
+  }
+  @media(max-width:560px){
+    .serv-grid,.prod-grid,.tcards,.rate-grid,.steps{grid-template-columns:1fr}
+    .stats{gap:26px}
+    .nav-inner{padding:10px 16px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner" id="navInner">
+    <a href="#" class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#C79A3E" stroke-width="1.5"><path d="M12 3l3 4-3 2-3-2 3-4z"/><path d="M9 7l-4 3 3 10h8l3-10-4-3"/></svg></span>
+      Litali <span style="font-weight:400;font-style:italic;margin-left:-6px">Boutique</span>
+    </a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Collection</a>
+      <a href="#rates">Rates</a>
+      <a href="#order">Order</a>
+    </nav>
+    <a class="wa-btn" id="navWa" href="#">
+      <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zM6.597 20.13c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.519 5.26l-.999 3.648 3.969-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      Order Now
+    </a>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="aura"></div>
+  <div class="wrap">
+    <span class="eyebrow">✦ Custom Ladies' Stitching &amp; Design</span>
+    <h1>Beautifully Tailored,<br><em class="gold-text">Made Just For You</em></h1>
+    <p class="lead">At Litali Boutique, every stitch is crafted with love — from elegant suit stitching and hand embroidery to bespoke designs made to fit you perfectly.</p>
+    <div class="cta-row">
+      <a class="btn primary waLink" href="#">💬 Order on WhatsApp</a>
+      <a class="btn ghost" href="#work">View Collection</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-c="500">0</b><span>Happy Customers</span></div>
+      <div class="stat"><b data-c="8">0</b><span>Years of Craft</span></div>
+      <div class="stat"><b data-c="100">0</b><span>Custom Designs</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-card reveal">
+      <div class="illus" id="aboutIllus"></div>
+    </div>
+    <div class="about-txt reveal">
+      <span class="tag" style="color:var(--gold2);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem">The Art of Stitching</span>
+      <h2>Where Every Thread Tells a Story</h2>
+      <p>Litali Boutique specializes in ladies' suit stitching, hand-work and custom fashion for the modern woman. From cutting to the final finish, each piece is tailored with precision and care.</p>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 5 5.5.8-4 3.9 1 5.5L12 15l-5 2.1 1-5.5-4-3.9 5.5-.8z"/></svg></div>
+        <div><b>Hand-Stitched Quality</b><br><span>Fine detailing done by hand for a flawless finish.</span></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v6l9 4 9-4V7"/></svg></div>
+        <div><b>Custom Fit &amp; Design</b><br><span>Made to your exact measurements &amp; style.</span></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-16 0 8 8 0 0116 0z"/><path d="M12 8v4l3 2"/></svg></div>
+        <div><b>On-Time Delivery</b><br><span>Your outfit, ready when you need it.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background:linear-gradient(180deg,#fff,var(--bg))">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">What We Offer</span>
+      <h2>Our Services</h2>
+      <p>Everything your wardrobe needs — crafted with elegance and precision.</p>
+    </div>
+    <div class="serv-grid">
+      <div class="serv reveal"><div class="sic"><svg viewBox="0 0 24 24"><path d="M6 3l6 7 6-7"/><path d="M12 10v11"/><path d="M8 21h8"/></svg></div><h3>Suit Stitching</h3><p>Perfectly tailored ladies' suits — simple, formal or party wear, stitched to fit.</p></div>
+      <div class="serv reveal"><div class="sic"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 5 5.5.8-4 3.9 1 5.5L12 15l-5 2.1 1-5.5-4-3.9 5.5-.8z"/></svg></div><h3>Hand Embroidery</h3><p>Intricate hand-work and embellishments that make every outfit special.</p></div>
+      <div class="serv reveal"><div class="sic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>Cutting &amp; Fitting</h3><p>Expert cutting and precise fittings for a clean, flattering silhouette.</p></div>
+      <div class="serv reveal"><div class="sic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/></svg></div><h3>Custom Design</h3><p>Bring your own idea — we design and stitch it exactly the way you imagine.</p></div>
+      <div class="serv reveal"><div class="sic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3>Bridal &amp; Formal</h3><p>Show-stopping bridal and formal wear for your most special moments.</p></div>
+      <div class="serv reveal"><div class="sic"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg></div><h3>Alterations</h3><p>Resizing and adjustments to make your existing clothes fit like new.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Our Work</span>
+      <h2>Featured Collection</h2>
+      <p>A glimpse of our designs — your own photos will shine right here.</p>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+    <p style="text-align:center;color:var(--muted);margin-top:30px;font-size:.9rem">✦ Replace these with your real product photos to showcase your beautiful work.</p>
+  </div>
+</section>
+
+<!-- RATES -->
+<section id="rates" class="rates">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Rate Card</span>
+      <h2>Stitching Prices</h2>
+      <p>Transparent pricing — final rate depends on fabric &amp; design detail.</p>
+    </div>
+    <div class="rate-grid">
+      <div class="rate reveal"><h4>Simple Suit</h4><div class="pr">Rs 1,500 <small>/ suit</small></div><ul><li>Basic stitching</li><li>Standard fitting</li><li>5–7 days</li></ul></div>
+      <div class="rate featured reveal"><div class="badge">Popular</div><h4>Embroidered</h4><div class="pr">Rs 2,800 <small>/ suit</small></div><ul><li>Hand embroidery</li><li>Custom neckline</li><li>Premium finish</li></ul></div>
+      <div class="rate reveal"><h4>Party / Formal</h4><div class="pr">Rs 3,500 <small>/ suit</small></div><ul><li>Designer cut</li><li>Detailed work</li><li>Perfect fitting</li></ul></div>
+      <div class="rate reveal"><h4>Bridal</h4><div class="pr">Rs 8,000<small>+</small></div><ul><li>Luxury handwork</li><li>Fully custom</li><li>Trials included</li></ul></div>
+    </div>
+    <p style="text-align:center;color:var(--muted);margin-top:26px;font-size:.9rem">✦ Prices are samples — update them to your real rates anytime.</p>
+  </div>
+</section>
+
+<!-- ORDER STEPS -->
+<section id="order" style="background:linear-gradient(180deg,var(--bg),#fff)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">So Easy</span>
+      <h2>How to Order</h2>
+      <p>Get your custom outfit in four simple steps.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h4>Browse</h4><p>Explore our designs &amp; collection.</p></div>
+      <div class="step reveal"><div class="n">2</div><h4>Message</h4><p>Contact us on WhatsApp with your pick.</p></div>
+      <div class="step reveal"><div class="n">3</div><h4>Measurements</h4><p>Share your size &amp; fabric choice.</p></div>
+      <div class="step reveal"><div class="n">4</div><h4>Delivered</h4><p>We stitch &amp; deliver to your door.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Loved By Customers</span>
+      <h2>Happy Clients</h2>
+    </div>
+    <div class="tcards">
+      <div class="t reveal"><div class="stars">★★★★★</div><p>"The stitching is perfect and the fitting was exactly how I wanted. Highly recommended!"</p><div class="who"><div class="av">A</div><div><b>Ayesha K.</b><span>Lahore</span></div></div></div>
+      <div class="t reveal"><div class="stars">★★★★★</div><p>"Beautiful embroidery work and delivered on time. Litali Boutique is my go-to now."</p><div class="who"><div class="av">S</div><div><b>Sana M.</b><span>Karachi</span></div></div></div>
+      <div class="t reveal"><div class="stars">★★★★★</div><p>"Got my bridal outfit done here — absolutely stunning. So many compliments!"</p><div class="who"><div class="av">H</div><div><b>Hira R.</b><span>Islamabad</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section>
+  <div class="wrap">
+    <div class="band reveal">
+      <h2>Ready for Your Custom Outfit?</h2>
+      <p>Message us on WhatsApp today and let's create something beautiful together.</p>
+      <a class="btn primary waLink" href="#">💬 Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="brand" style="font-size:1.6rem">Litali <span style="font-style:italic;font-weight:400">Boutique</span></div>
+        <p>Custom ladies' stitching, hand embroidery and boutique fashion — crafted with love, tailored for you.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#work">Collection</a>
+        <a href="#rates">Rates</a>
+      </div>
+      <div>
+        <h5>Get in Touch</h5>
+        <a href="#" class="waLink">💬 WhatsApp Order</a>
+        <a href="#">📸 Instagram</a>
+        <a href="#">📍 Your City</a>
+      </div>
+    </div>
+    <div class="f-bot">© <span id="yr"></span> Litali Boutique. Crafted with ♥ · Website by Web Grouth</div>
+  </div>
+</footer>
+
+<!-- floating WA -->
+<a class="wa-float waLink" href="#" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zM6.597 20.13c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.519 5.26l-.999 3.648 3.969-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<!-- modal -->
+<div class="modal" id="modal">
+  <div class="box" style="position:relative">
+    <span class="close" id="mClose">&times;</span>
+    <div class="mh" id="mHead"></div>
+    <div class="mb">
+      <h3 id="mTitle"></h3>
+      <div class="price" id="mPrice"></div>
+      <p id="mDesc"></p>
+      <a class="btn primary waLink" href="#" style="width:100%;justify-content:center">💬 Order this on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIG — replace with Litali's real WhatsApp number (country code, no +, no spaces) ===== */
+const WHATSAPP = "920000000000";
+const waBase = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hi Litali Boutique! I'd like to place an order 😊");
+document.querySelectorAll('.waLink,#navWa').forEach(a=>a.href=waBase);
+
+/* year */
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* garment SVG generator (elegant line-art suit) */
+function garment(c1,c2){
+  return `<svg class="garment" viewBox="0 0 140 200" fill="none">
+    <defs><linearGradient id="g${c1.replace('#','')}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+    <path d="M45 18 L70 34 L95 18 L120 40 L108 60 L100 54 L100 150 Q100 182 70 182 Q40 182 40 150 L40 54 L32 60 L20 40 Z"
+      fill="url(#g${c1.replace('#','')})" stroke="#C79A3E" stroke-width="1.5"/>
+    <path d="M70 34 L70 182" stroke="#C79A3E" stroke-width="1" stroke-dasharray="4 4" opacity=".5"/>
+    <path d="M58 46 Q70 54 82 46" stroke="#fff" stroke-width="1.4" opacity=".7"/>
+    <circle cx="70" cy="70" r="2" fill="#C79A3E"/><circle cx="70" cy="86" r="2" fill="#C79A3E"/><circle cx="70" cy="102" r="2" fill="#C79A3E"/>
+  </svg>`;
+}
+const bg = c=>`background:linear-gradient(160deg,${c})`;
+const products = [
+  {t:"Embroidered Lawn Suit", p:"Rs 2,800", tag:"Lawn", bg:"#FBE4E8,#F7D9CF", g:["#F6C9D0","#EFA9B6"], d:"A graceful embroidered lawn suit with delicate neckline work — perfect for daily elegance."},
+  {t:"Festive Chiffon", p:"Rs 3,500", tag:"Party", bg:"#F6E3D2,#F3D0D8", g:["#F0D4A8","#E7B07C"], d:"Flowy festive chiffon with shimmer detailing, tailored for celebrations and events."},
+  {t:"Classic Cotton", p:"Rs 1,500", tag:"Casual", bg:"#EFEAF3,#F7DFE6", g:["#D8C7E6","#C4A9DD"], d:"Comfortable everyday cotton stitching with a clean, flattering cut."},
+  {t:"Bridal Maxi", p:"Rs 8,000+", tag:"Bridal", bg:"#F7E7CC,#F3D6DC", g:["#E8C877","#C79A3E"], d:"A luxury hand-worked bridal maxi, fully custom and made for your big day."},
+  {t:"Silk Formal", p:"Rs 4,200", tag:"Formal", bg:"#E9E1F0,#F3DCE2", g:["#CDB6E0","#B48ED1"], d:"Rich silk formal wear with refined detailing and a premium finish."},
+  {t:"Handwork Kurti", p:"Rs 2,200", tag:"Kurti", bg:"#FBE8DC,#F6DAE0", g:["#F3C8A8","#E7A98C"], d:"A trendy handwork kurti — light, stylish and beautifully stitched."}
+];
+const grid = document.getElementById('prodGrid');
+grid.innerHTML = products.map((p,i)=>`
+  <div class="card reveal" data-i="${i}">
+    <div class="ph" style="${bg(p.bg)}">${garment(p.g[0],p.g[1])}
+      <div class="ov"><span class="qv">Quick View ✦</span></div>
+    </div>
+    <div class="meta">
+      <h4>${p.t}</h4>
+      <div class="row"><span class="price">${p.p}</span><span class="tagp">${p.tag}</span></div>
+    </div>
+  </div>`).join('');
+
+/* about illustration */
+document.getElementById('aboutIllus').innerHTML =
+  `<div style="display:flex;gap:16px;align-items:center;justify-content:center;height:100%;transform:scale(1.1)">
+     ${garment('#F6C9D0','#EFA9B6')}${garment('#E8C877','#C79A3E')}${garment('#CDB6E0','#B48ED1')}
+   </div>`;
+
+/* modal */
+const modal=document.getElementById('modal');
+grid.addEventListener('click',e=>{
+  const c=e.target.closest('.card'); if(!c)return;
+  const p=products[c.dataset.i];
+  document.getElementById('mHead').style.cssText=bg(p.bg);
+  document.getElementById('mHead').innerHTML=garment(p.g[0],p.g[1]);
+  document.getElementById('mTitle').textContent=p.t;
+  document.getElementById('mPrice').textContent=p.p;
+  document.getElementById('mDesc').textContent=p.d;
+  modal.querySelectorAll('.waLink').forEach(a=>a.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Hi Litali Boutique! I'd like to order the "+p.t+" 😊"));
+  modal.classList.add('open');
+});
+document.getElementById('mClose').onclick=()=>modal.classList.remove('open');
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting){const el=en.target,t=+el.dataset.c;let n=0;
+    const step=()=>{n+=Math.ceil(t/40);if(n>=t){el.textContent=t+"+"}else{el.textContent=n;requestAnimationFrame(step)}};step();cio.unobserve(el)}
+}),{threshold:.6});
+document.querySelectorAll('[data-c]').forEach(el=>cio.observe(el));
+
+/* nav shrink + progress */
+const navInner=document.getElementById('navInner'),prog=document.getElementById('prog');
+addEventListener('scroll',()=>{
+  navInner.classList.toggle('shrink',scrollY>40);
+  const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+});
+
+/* mobile menu */
+document.getElementById('burger').onclick=()=>{
+  const l=document.querySelector('nav.links');
+  if(getComputedStyle(l).display==='none'){l.style.cssText='display:flex;position:absolute;top:70px;left:50%;transform:translateX(-50%);flex-direction:column;background:#fff;padding:18px 30px;border-radius:18px;box-shadow:var(--shadow);width:90%'}
+  else{l.style.cssText=''}
+};
+
+/* sparkles */
+const hero=document.querySelector('.hero');
+for(let i=0;i<14;i++){const s=document.createElement('span');s.className='spark';
+  s.style.left=Math.random()*100+'%';s.style.top=Math.random()*80+'%';
+  s.style.animationDelay=Math.random()*6+'s';s.style.transform='scale('+(.5+Math.random())+')';hero.appendChild(s);}
+</script>
+</body>
+</html>
